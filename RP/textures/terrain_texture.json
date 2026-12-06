@@ -1,14 +1,26 @@
 {
-  "resource_pack_name": "rocket_planets",
+  "resource_pack_name": "rp_odyssey",
   "texture_name": "atlas.terrain",
   "padding": 8,
-  "num_mip_levels": 4,
+  "num_mipmaps": 4,
   "texture_data": {
-    "moon_rock": {
-      "textures": "textures/blocks/moon_rock"
+    "rp_moon_stone": {
+      "textures": "textures/blocks/moon_stone"
     },
-    "mars_rock": {
-      "textures": "textures/blocks/mars_rock"
+    "rp_moon_dust": {
+      "textures": "textures/blocks/moon_dust"
+    },
+    "rp_mars_stone": {
+      "textures": "textures/blocks/mars_stone"
+    },
+    "rp_mars_dust": {
+      "textures": "textures/blocks/mars_dust"
+    },
+    "rp_launch_pad": {
+      "textures": "textures/blocks/launch_pad"
+    },
+    "rp_boss_brick": {
+      "textures": "textures/blocks/boss_brick"
     }
   }
 }

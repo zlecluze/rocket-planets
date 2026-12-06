@@ -1,9 +1,30 @@
 {
-  "resource_pack_name": "rocket_planets",
+  "resource_pack_name": "rp_odyssey",
   "texture_name": "atlas.items",
   "texture_data": {
-    "rocket": {
+    "rp_boss_sensor": {
+      "textures": "textures/items/boss_sensor"
+    },
+    "rp_rover_kit": {
+      "textures": "textures/items/rover_kit"
+    },
+    "rp_rocket": {
       "textures": "textures/items/rocket"
+    },
+    "rp_cosmic_helmet": {
+      "textures": "textures/items/cosmic_helmet"
+    },
+    "rp_cosmic_chestplate": {
+      "textures": "textures/items/cosmic_chestplate"
+    },
+    "rp_cosmic_leggings": {
+      "textures": "textures/items/cosmic_leggings"
+    },
+    "rp_cosmic_boots": {
+      "textures": "textures/items/cosmic_boots"
+    },
+    "rp_cosmic_blade": {
+      "textures": "textures/items/cosmic_blade"
     }
   }
 }
