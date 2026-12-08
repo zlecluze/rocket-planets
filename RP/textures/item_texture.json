@@ -8,9 +8,6 @@
     "rp_rover_kit": {
       "textures": "textures/items/rover_kit"
     },
-    "rp_rocket": {
-      "textures": "textures/items/rocket"
-    },
     "rp_cosmic_helmet": {
       "textures": "textures/items/cosmic_helmet"
     },
@@ -25,6 +22,30 @@
     },
     "rp_cosmic_blade": {
       "textures": "textures/items/cosmic_blade"
+    },
+    "rp_rocket_moon": {
+      "textures": "textures/items/rocket_moon"
+    },
+    "rp_rocket_mars": {
+      "textures": "textures/items/rocket_mars"
+    },
+    "rp_rocket_earth": {
+      "textures": "textures/items/rocket_earth"
+    },
+    "rp_guide_book": {
+      "textures": "textures/items/guide_book"
+    },
+    "rp_space_helmet": {
+      "textures": "textures/items/space_helmet"
+    },
+    "rp_space_chestplate": {
+      "textures": "textures/items/space_chestplate"
+    },
+    "rp_space_leggings": {
+      "textures": "textures/items/space_leggings"
+    },
+    "rp_space_boots": {
+      "textures": "textures/items/space_boots"
     }
   }
 }

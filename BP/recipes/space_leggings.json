@@ -1,0 +1,13 @@
+{
+  "format_version": "1.20.10",
+  "minecraft:recipe_shaped": {
+    "description": { "identifier": "rp:space_leggings" },
+    "tags": ["crafting_table"],
+    "pattern": [ "III", "ICI", "I I" ],
+    "key": {
+      "I": { "item": "minecraft:iron_ingot" },
+      "C": { "item": "minecraft:cyan_dye" }
+    },
+    "result": { "item": "rp:space_leggings", "count": 1 }
+  }
+}

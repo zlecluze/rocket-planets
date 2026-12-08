@@ -1,4 +1,5 @@
 import { world, system } from "@minecraft/server";
+import { ActionFormData } from "@minecraft/server-ui";
 
 const MOON_DIM = "the_end";
 const MARS_DIM = "nether";
@@ -6,6 +7,20 @@ const OVERWORLD_DIM = "overworld";
 const PLATFORM_CENTER = { x: 200, z: 200 };
 const PLATFORM_RADIUS = 80;
 const PLATFORM_Y = 62;
+
+const DESTINATIONS = {
+  "rp:rocket_moon": [
+    { id: MOON_DIM, name: "The Moon", icon: "Full Moon" },
+    { id: OVERWORLD_DIM, name: "Earth", icon: "Blue Planet" }
+  ],
+  "rp:rocket_mars": [
+    { id: MARS_DIM, name: "Mars", icon: "Red Planet" },
+    { id: OVERWORLD_DIM, name: "Earth", icon: "Blue Planet" }
+  ],
+  "rp:rocket_earth": [
+    { id: OVERWORLD_DIM, name: "Earth", icon: "Blue Planet" }
+  ]
+};
 
 function msg(player, text) {
   player.onScreenDisplay.setActionBar(text);
@@ -28,12 +43,61 @@ function inPlatform(x, z) {
   return x >= b.x1 && x <= b.x2 && z >= b.z1 && z <= b.z2;
 }
 
-function isBuilt(dim, key) {
+function planetPadLocation(dimId) {
+  return {
+    x: PLATFORM_CENTER.x + 0.5,
+    y: PLATFORM_Y + 2.02,
+    z: PLATFORM_CENTER.z + 0.5,
+    dimensionId: dimId
+  };
+}
+
+function earthLandingLocation(player) {
+  const hx = world.getDynamicProperty("rp:home_x");
+  const hy = world.getDynamicProperty("rp:home_y");
+  const hz = world.getDynamicProperty("rp:home_z");
+  if (hx !== undefined) {
+    return { x: hx + 0.5, y: hy + 1.02, z: hz + 0.5, dimensionId: OVERWORLD_DIM };
+  }
+  try {
+    const s = world.getDefaultSpawnLocation();
+    return { x: s.x + 0.5, y: s.y + 2, z: s.z + 0.5, dimensionId: OVERWORLD_DIM };
+  } catch (e) {
+    return { x: 0.5, y: 100, z: 0.5, dimensionId: OVERWORLD_DIM };
+  }
+}
+
+function isBuilt(key) {
   return world.getDynamicProperty(key) === true;
 }
 
+function buildVillage(dim, vx, vz, index) {
+  const y = PLATFORM_Y;
+  const top = y + 20;
+  run(dim, `fill ${vx - 2} ${y + 1} ${vz - 2} ${vx + 2} ${top} ${vz + 2} rp:moon_stone`);
+  run(dim, `fill ${vx - 1} ${y + 1} ${vz - 1} ${vx + 1} ${top - 1} ${vz + 1} air`);
+  run(dim, `setblock ${vx} ${y + 1} ${vz + 2} air`);
+  run(dim, `setblock ${vx} ${y + 2} ${vz + 2} air`);
+  run(dim, `fill ${vx - 2} ${top + 1} ${vz - 2} ${vx + 2} ${top + 1} ${vz + 2} rp:moon_stone`);
+  run(dim, `fill ${vx - 1} ${top + 1} ${vz - 1} ${vx + 1} ${top + 1} ${vz + 1} minecraft:glowstone`);
+  run(dim, `setblock ${vx - 2} ${y + 3} ${vz - 2} minecraft:glowstone`);
+  run(dim, `setblock ${vx + 2} ${y + 3} ${vz - 2} minecraft:glowstone`);
+  const cy = y - 20;
+  run(dim, `fill ${vx - 3} ${cy} ${vz - 3} ${vx + 3} ${cy + 5} ${vz + 3} rp:moon_stone`);
+  run(dim, `fill ${vx - 2} ${cy + 1} ${vz - 2} ${vx + 2} ${cy + 4} ${vz + 2} air`);
+  run(dim, `setblock ${vx - 2} ${cy + 4} ${vz - 2} minecraft:glowstone`);
+  run(dim, `setblock ${vx + 2} ${cy + 4} ${vz + 2} minecraft:glowstone`);
+  run(dim, `fill ${vx} ${cy + 1} ${vz} ${vx} ${y} ${vz} air`);
+  run(dim, `setblock ${vx} ${cy + 1} ${vz} minecraft:slime`);
+  world.setDynamicProperty(`rp:village${index}_x`, vx);
+  world.setDynamicProperty(`rp:village${index}_z`, vz);
+  world.setDynamicProperty(`rp:village${index}_y`, cy + 1);
+  world.setDynamicProperty(`rp:village${index}_spawned`, false);
+  world.setDynamicProperty(`rp:village${index}_seen`, false);
+}
+
 function buildFlatPlanet(dim, key, stone, dust, mobTypes) {
-  if (isBuilt(dim, key)) return;
+  if (isBuilt(key)) return;
   const b = platformBounds();
   const y = PLATFORM_Y;
   for (const [qx1, qx2] of [[b.x1, 199], [200, b.x2]]) {
@@ -42,10 +106,13 @@ function buildFlatPlanet(dim, key, stone, dust, mobTypes) {
       run(dim, `fill ${qx1} ${y + 1} ${qz1} ${qx2} ${y + 1} ${qz2} rp:${dust}`);
     }
   }
+  run(dim, `fill ${PLATFORM_CENTER.x - 1} ${y + 1} ${PLATFORM_CENTER.z - 1} ${PLATFORM_CENTER.x + 1} ${y + 1} ${PLATFORM_CENTER.z + 1} rp:launch_pad`);
+  run(dim, `setblock ${PLATFORM_CENTER.x + 2} ${y + 2} ${PLATFORM_CENTER.z + 2} minecraft:glowstone`);
   const c = PLATFORM_CENTER;
   for (let i = 0; i < 7; i++) {
     const cx = c.x + Math.floor((Math.random() - 0.5) * (PLATFORM_RADIUS - 10));
     const cz = c.z + Math.floor((Math.random() - 0.5) * (PLATFORM_RADIUS - 10));
+    if (Math.abs(cx - c.x) < 6 && Math.abs(cz - c.z) < 6) continue;
     run(dim, `fill ${cx - 3} ${y + 1} ${cz - 3} ${cx + 3} ${y + 1} ${cz + 3} rp:${stone}`);
     run(dim, `fill ${cx - 2} ${y + 1} ${cz - 2} ${cx + 2} ${y + 1} ${cz + 2} air`);
   }
@@ -55,18 +122,26 @@ function buildFlatPlanet(dim, key, stone, dust, mobTypes) {
     const type = mobTypes[Math.floor(Math.random() * mobTypes.length)];
     run(dim, `summon rp:${type} ${cx + 0.5} ${y + 2} ${cz + 0.5}`);
   }
+  if (stone === "moon_stone") {
+    for (let v = 1; v <= 2; v++) {
+      const ang = Math.random() * Math.PI * 2;
+      const r = 25 + Math.random() * 40;
+      const vx = c.x + Math.floor(Math.cos(ang) * r);
+      const vz = c.z + Math.floor(Math.sin(ang) * r);
+      buildVillage(dim, vx, vz, v);
+    }
+  }
   world.setDynamicProperty(key, true);
 }
 
-function destinationFor(dimId) {
-  if (dimId === OVERWORLD_DIM) return { dimId: MOON_DIM, name: "The Moon" };
-  if (dimId === MOON_DIM) return { dimId: MARS_DIM, name: "Mars" };
-  return { dimId: OVERWORLD_DIM, name: "Earth" };
-}
-
-function launchTargetDimension(dimId) {
-  const d = world.getDimension(destinationFor(dimId).dimId);
-  return d;
+function ensurePlanetBuilt(dimId) {
+  const dim = world.getDimension(dimId);
+  if (dimId === MOON_DIM) {
+    buildFlatPlanet(dim, "rp:moon_built", "moon_stone", "moon_dust", ["moon_crawler", "moon_wisp"]);
+  } else if (dimId === MARS_DIM) {
+    buildFlatPlanet(dim, "rp:mars_built", "mars_stone", "mars_dust", ["mars_scorcher", "dust_stalker"]);
+  }
+  return dim;
 }
 
 function lookAngles(from, to) {
@@ -77,34 +152,63 @@ function lookAngles(from, to) {
   return { yaw: yaw.toFixed(1), pitch: pitch.toFixed(1) };
 }
 
-function doLaunch(player) {
+function onLaunchPad(player) {
   const dim = player.dimension;
   const loc = player.location;
-  const below = { x: Math.floor(loc.x), y: Math.floor(loc.y) - 1, z: Math.floor(loc.z) };
-  let padBlock;
   try {
-    padBlock = dim.getBlock(below);
-  } catch (e) {
-    return;
-  }
-  if (!padBlock || padBlock.typeId !== "rp:launch_pad") {
+    const b = dim.getBlock({ x: Math.floor(loc.x), y: Math.floor(loc.y) - 1, z: Math.floor(loc.z) });
+    if (b && b.typeId === "rp:launch_pad") {
+      return { x: Math.floor(loc.x), y: Math.floor(loc.y) - 1, z: Math.floor(loc.z) };
+    }
+  } catch (e) {}
+  return null;
+}
+
+function showRocketMenu(player, itemId) {
+  const pad = onLaunchPad(player);
+  if (!pad) {
     msg(player, "§cYou must stand on a Launch Pad to fly the rocket!");
     return;
   }
-  const dest = destinationFor(dim.id);
-  const px = loc.x, py = loc.y, pz = loc.z;
-  const cam = { x: px + 14, y: py + 3, z: pz + 8 };
-  const target = { x: px, y: py + 3, z: pz };
-  const a = lookAngles(cam, target);
+  const dests = DESTINATIONS[itemId] || [];
+  const form = new ActionFormData()
+    .title("Rocket Menu")
+    .body(`§7Destination options for this rocket:\n§8(rockets can only reach the worlds they are built for)`);
+  for (const d of dests) form.button(`${d.name}\n${d.icon}`);
+  system.runTimeout(() => {
+    form.show(player).then((response) => {
+      if (response.canceled || response.selection === undefined) return;
+      const dest = dests[response.selection];
+      doLaunch(player, itemId, dest);
+    });
+  }, 1);
+}
+
+function doLaunch(player, itemId, dest) {
+  const dim = player.dimension;
+  const pad = onLaunchPad(player);
+  if (!pad) {
+    msg(player, "§cYou must stand on a Launch Pad to fly the rocket!");
+    return;
+  }
+  if (dim.id === OVERWORLD_DIM) {
+    world.setDynamicProperty("rp:home_x", pad.x);
+    world.setDynamicProperty("rp:home_y", pad.y);
+    world.setDynamicProperty("rp:home_z", pad.z);
+  }
+  const px = pad.x + 0.5, py = pad.y + 1, pz = pad.z + 0.5;
+  const cam = { x: px + 14, y: py + 2, z: pz + 8 };
+  const a = lookAngles(cam, { x: px, y: py + 3, z: pz });
   const playerDim = player.dimension;
 
   run(playerDim, `camera @a[name="${player.name}"] set minecraft:free ease 1 linear pos ${cam.x} ${cam.y} ${cam.z} rot ${a.pitch} ${a.yaw}`);
   msg(player, "§eT-minus 3...");
-  run(playerDim, `particle minecraft:huge_explosion_emitter ${px} ${py + 1} ${pz}`);
+  run(playerDim, `particle minecraft:huge_explosion_emitter ${px} ${py} ${pz}`);
+  run(playerDim, `particle minecraft:lava_particle ${px} ${py + 0.5} ${pz}`);
 
   let rocket;
   try {
-    rocket = playerDim.spawnEntity("rp:rocket", { x: px, y: py + 0.5, z: pz });
+    rocket = playerDim.spawnEntity("rp:rocket", { x: px, y: py - 0.5, z: pz });
   } catch (e) {
     rocket = null;
   }
@@ -116,6 +220,7 @@ function doLaunch(player) {
     msg(player, "§c§lLIFTOFF!");
     let h = 0;
     let rocketAlive = true;
+    const ring = [[1, 0], [-1, 0], [0, 1], [0, -1], [1, 1], [-1, -1], [1, -1], [-1, 1]];
     const rise = system.runInterval(() => {
       if (h > 44) {
         system.clearRun(rise);
@@ -123,14 +228,24 @@ function doLaunch(player) {
       }
       h += 0.8;
       try {
-        rocket.teleport({ x: px, y: py + 0.5 + h, z: pz }, { dimension: playerDim });
+        if (rocket) rocket.teleport({ x: px, y: py - 0.5 + h, z: pz }, { dimension: playerDim });
       } catch (e) {
         rocketAlive = false;
       }
       if (rocketAlive) {
-        run(playerDim, `particle minecraft:basic_flame_particle ${px} ${py + h} ${pz}`);
-        run(playerDim, `particle minecraft:basic_smoke_particle ${px + 0.5} ${py + h - 1} ${pz}`);
-        run(playerDim, `particle minecraft:basic_smoke_particle ${px - 0.5} ${py + h - 1} ${pz}`);
+        for (const [ox, oz] of ring) {
+          run(playerDim, `particle minecraft:basic_flame_particle ${px + ox * 1.2} ${py + h - 2} ${pz + oz * 1.2}`);
+        }
+        run(playerDim, `particle minecraft:basic_flame_particle ${px} ${py + h - 1} ${pz}`);
+        run(playerDim, `particle minecraft:basic_smoke_particle ${px + 0.8} ${py + h - 2.5} ${pz}`);
+        run(playerDim, `particle minecraft:basic_smoke_particle ${px - 0.8} ${py + h - 2.5} ${pz}`);
+        run(playerDim, `particle minecraft:basic_smoke_particle ${px} ${py + h - 3} ${pz + 0.8}`);
+        run(playerDim, `particle minecraft:basic_smoke_particle ${px} ${py + h - 3} ${pz - 0.8}`);
+        if (h < 6) {
+          run(playerDim, `particle minecraft:huge_explosion_emitter ${px} ${py + 0.5} ${pz}`);
+          run(playerDim, `particle minecraft:lava_particle ${px + 1} ${py + 0.5} ${pz}`);
+          run(playerDim, `particle minecraft:lava_particle ${px - 1} ${py + 0.5} ${pz}`);
+        }
         const t = lookAngles(cam, { x: px, y: py + h + 2, z: pz });
         run(playerDim, `camera @a[name="${player.name}"] set minecraft:free pos ${cam.x} ${cam.y} ${cam.z} rot ${t.pitch} ${t.yaw}`);
       }
@@ -139,26 +254,29 @@ function doLaunch(player) {
     system.runTimeout(() => {
       system.clearRun(rise);
       try {
-        rocket.remove();
+        if (rocket) rocket.remove();
       } catch (e) {}
       run(playerDim, `particle minecraft:huge_explosion_emitter ${px} ${py + 40} ${pz}`);
-      player.runCommandAsync("clear @s rp:rocket 0 1").catch(() => {});
-      const destDim = launchTargetDimension(dim.id);
-      if (dest.dimId === MOON_DIM) {
-        buildFlatPlanet(destDim, "rp:moon_built", "moon_stone", "moon_dust", ["moon_crawler", "moon_wisp"]);
-      } else if (dest.dimId === MARS_DIM) {
-        buildFlatPlanet(destDim, "rp:mars_built", "mars_stone", "mars_dust", ["mars_scorcher", "dust_stalker"]);
-      }
-      if (dest.dimId === OVERWORLD_DIM) {
-        player.teleport({ x: 0.5, y: 100, z: 0.5 }, { dimension: destDim });
+      player.runCommandAsync(`clear @s ${itemId} 0 1`).catch(() => {});
+      const destDim = ensurePlanetBuilt(dest.id);
+      let landing;
+      if (dest.id === OVERWORLD_DIM) {
+        landing = earthLandingLocation(player);
       } else {
-        player.teleport({ x: PLATFORM_CENTER.x + 0.5, y: PLATFORM_Y + 2.5, z: PLATFORM_CENTER.z + 0.5 }, { dimension: destDim });
+        landing = planetPadLocation(dest.id);
       }
+      player.teleport({ x: landing.x, y: landing.y, z: landing.z }, { dimension: destDim });
       run(playerDim, `camera @a[name="${player.name}"] clear`);
       msg(player, `§aWelcome to ${dest.name}!`);
-      if (dest.dimId === MOON_DIM) msg(player, "§7Use the §dBoss Sensor§7 to find the underground lair...");
+      if (dest.id === OVERWORLD_DIM && hx0(player)) msg(player, "§7You landed back on your launch pad.");
+      if (dest.id === MOON_DIM) msg(player, "§7Look for the glowing towers - Moon Villagers live below them...");
+      if (dest.id === MARS_DIM) msg(player, "§7Watch out for Scorchers! Craft a Space Suit before exploring.");
     }, 150);
   }, 60);
+}
+
+function hx0(player) {
+  return world.getDynamicProperty("rp:home_x") !== undefined;
 }
 
 function compassDirection(dx, dz) {
@@ -200,7 +318,7 @@ function useSensor(player) {
   const dx = lx - loc.x, dz = lz - loc.z;
   const dist = Math.floor(Math.sqrt(dx * dx + dz * dz));
   const dir = compassDirection(dx, dz);
-  msg(player, `§d📡 Lair signal: §f${dist}m ${dir} §7(at ${lx}, ${ly}, ${lz}) §8- dig down!`);
+  msg(player, `§d Lair signal: §f${dist}m ${dir} §7(at ${lx}, ${ly}, ${lz}) §8- dig down!`);
   if (dist < 30) msg(player, "§cSignal very strong - dig straight down here!");
 }
 
@@ -233,12 +351,64 @@ function giveCosmicLoot(player) {
   run(player, "give @s minecraft:golden_apple 5");
 }
 
+function guideForm(player, section) {
+  const forms = {
+    main: () => {
+      const f = new ActionFormData()
+        .title("Space Guide Book")
+        .body("§7Welcome, astronaut! Pick a chapter:");
+      f.button("Planets & Rockets");
+      f.button("Mobs & Villages");
+      f.button("The Final Boss");
+      f.button("Crafting & Gear");
+      system.runTimeout(() => {
+        f.show(player).then((r) => {
+          if (r.canceled || r.selection === undefined) return;
+          guideForm(player, ["travel", "mobs", "boss", "crafting"][r.selection]);
+        });
+      }, 1);
+    },
+    travel: () => {
+      new ActionFormData().title("Planets & Rockets")
+        .body("§ePlanets:\n§f- The Moon: grey, flat, full of craters\n- Mars: red and dangerous\n\n§eRockets (right-click on a Launch Pad):\n§f- Moon Rocket: flies to the Moon\n- Mars Rocket: flies to Mars\n- Earth Rocket: flies home\n\n§7Each rocket opens a menu of the worlds it can reach. You always land back on a launch pad. Craft a Space Suit before visiting Mars!")
+        .show(player);
+    },
+    mobs: () => {
+      new ActionFormData().title("Mobs & Villages")
+        .body("§eThe Moon:\n§f- Moon Crawler: fast 8-legged hunter\n- Moon Wisp: floating stalker\n- Moon Villagers: live underground below tall glowing towers - raid them for iron, gold and emeralds!\n\n§eMars:\n§f- Mars Scorcher: fire imp, hits hard\n- Dust Stalker: very fast")
+        .show(player);
+    },
+    boss: () => {
+      new ActionFormData().title("The Final Boss")
+        .body("§eThe Cosmic Overlord:\n§f- Craft a Boss Sensor (4 gold, 4 eyes of ender, 1 compass)\n- Use it on the Moon: it points to a hidden lair underground\n- Dig down at the marked spot and defeat the Overlord (400 HP!)\n- Reward: the full Cosmic Armour set + the Cosmic Blade - the best gear in the game!")
+        .show(player);
+    },
+    crafting: () => {
+      new ActionFormData().title("Crafting & Gear")
+        .body("§eRecipes:\n§f- Launch Pad x3: 4 iron, 4 smooth stone, 1 redstone\n- Rockets: iron block + blaze rod + dye (lapis=moon, red=mars, lime=earth)\n- Rover Kit: 6 iron, 1 black wool, 1 redstone block\n- Space Suit: iron + cyan dye (helmet, chestplate, leggings, boots)\n- Boss Sensor: 4 gold, 4 eyes of ender, 1 compass\n\n§7Wear the Space Helmet on planets - without it you slowly freeze!")
+        .show(player);
+    }
+  };
+  (forms[section] || forms.main)();
+}
+
+function wearingSpaceHelmet(player) {
+  try {
+    const eq = player.getComponent("minecraft:equippable");
+    if (!eq) return true;
+    const item = eq.getEquipment("Head");
+    return item && item.typeId === "rp:space_helmet";
+  } catch (e) {
+    return true;
+  }
+}
+
 world.afterEvents.itemUse.subscribe((ev) => {
   const player = ev.source;
   if (!player || player.typeId !== "minecraft:player") return;
   const item = ev.itemStack.typeId;
-  if (item === "rp:rocket") {
-    doLaunch(player);
+  if (DESTINATIONS[item]) {
+    showRocketMenu(player, item);
   } else if (item === "rp:rover_kit") {
     const loc = player.location;
     const dir = player.getViewDirection();
@@ -252,6 +422,8 @@ world.afterEvents.itemUse.subscribe((ev) => {
     }
   } else if (item === "rp:boss_sensor") {
     useSensor(player);
+  } else if (item === "rp:guide_book") {
+    guideForm(player, "main");
   }
 });
 
@@ -277,6 +449,19 @@ world.afterEvents.entityDie.subscribe((ev) => {
   }, 20 * 120);
 });
 
+world.afterEvents.playerSpawn.subscribe((ev) => {
+  const player = ev.player;
+  if (!ev.initialSpawn) return;
+  const key = `rp:book_${player.id}`;
+  if (world.getDynamicProperty(key) !== true) {
+    world.setDynamicProperty(key, true);
+    player.runCommandAsync("give @s rp:guide_book 1").then(() => {
+      player.sendMessage("§bYou received a §fSpace Guide Book§b! Right-click it to learn everything about space travel.");
+    }).catch(() => {});
+  }
+  player.sendMessage("§b§lROCKET PLANETS §r§7- Stand on a Launch Pad and right-click a rocket to open the travel menu!");
+});
+
 system.runInterval(() => {
   for (const p of world.getAllPlayers()) {
     if (p.dimension.id === MOON_DIM || p.dimension.id === MARS_DIM) {
@@ -284,6 +469,15 @@ system.runInterval(() => {
       if (l.y < PLATFORM_Y - 50) {
         p.teleport({ x: PLATFORM_CENTER.x + 0.5, y: PLATFORM_Y + 3, z: PLATFORM_CENTER.z + 0.5 }, { dimension: p.dimension });
         p.sendMessage("§cEmergency tractor beam! You fell off the planet.");
+      }
+      if (!wearingSpaceHelmet(p) && l.y > PLATFORM_Y - 50) {
+        try {
+          const hp = p.getComponent("minecraft:health");
+          if (hp && hp.currentValue > 2) {
+            p.applyDamage(1);
+            msg(p, "§bYou are freezing! Wear your Space Helmet!");
+          }
+        } catch (e) {}
       }
     }
   }
@@ -295,10 +489,33 @@ system.runInterval(() => {
 
 system.runInterval(() => {
   trySpawnBoss();
-  const lairX = world.getDynamicProperty("rp:lair_x");
-  if (lairX === undefined) {
+  if (world.getDynamicProperty("rp:lair_x") === undefined) {
     for (const p of world.getAllPlayers()) {
-      if (p.dimension.id === MOON_DIM) buildLair(world.getDimension(MOON_DIM));
+      if (p.dimension.id === MOON_DIM) {
+        buildLair(world.getDimension(MOON_DIM));
+        break;
+      }
+    }
+  }
+  for (let v = 1; v <= 2; v++) {
+    const vx = world.getDynamicProperty(`rp:village${v}_x`);
+    if (vx === undefined) continue;
+    const vz = world.getDynamicProperty(`rp:village${v}_z`);
+    const vy = world.getDynamicProperty(`rp:village${v}_y`);
+    if (world.getDynamicProperty(`rp:village${v}_spawned`) === true) continue;
+    for (const p of world.getAllPlayers()) {
+      if (p.dimension.id !== MOON_DIM) continue;
+      const l = p.location;
+      const d = Math.sqrt((l.x - vx) ** 2 + (l.z - vz) ** 2);
+      if (d < 20 && Math.abs(l.y - vy) < 8) {
+        world.setDynamicProperty(`rp:village${v}_spawned`, true);
+        const dim = world.getDimension(MOON_DIM);
+        for (let i = 0; i < 3; i++) {
+          run(dim, `summon rp:moon_villager ${vx + 0.5 + i - 1} ${vy} ${vz + 0.5}`);
+        }
+        p.sendMessage("§e§lMOON VILLAGE! §r§7The Moon Villagers guard their treasure below the tower...");
+        run(p.dimension, `playsound mob.villager.idle @a[name="${p.name}"]`);
+      }
     }
   }
 }, 30);
@@ -329,11 +546,4 @@ system.runInterval(() => {
   }
 }, 400);
 
-world.afterEvents.playerSpawn.subscribe((ev) => {
-  if (!ev.initialSpawn) return;
-  ev.player.sendMessage("§b§lSPACE ODYSSEY §r§7- Craft a §fRocket§7 + §fLaunch Pad§7 to reach the Moon and Mars!");
-  ev.player.sendMessage("§7Moon: §fmoon crawler§7s & §fwisp§7s | Mars: §fscorcher§7s & §fdust stalker§7s");
-  ev.player.sendMessage("§7Find the §dunderground boss lair§7 with the §dBoss Sensor§7 to win §dCosmic gear§7!");
-});
-
-console.warn("[Space Odyssey] script loaded");
+console.warn("[Rocket Planets] script v3 loaded");

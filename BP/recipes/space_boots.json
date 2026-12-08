@@ -1,0 +1,13 @@
+{
+  "format_version": "1.20.10",
+  "minecraft:recipe_shaped": {
+    "description": { "identifier": "rp:space_boots" },
+    "tags": ["crafting_table"],
+    "pattern": [ "I I", "ICI" ],
+    "key": {
+      "I": { "item": "minecraft:iron_ingot" },
+      "C": { "item": "minecraft:cyan_dye" }
+    },
+    "result": { "item": "rp:space_boots", "count": 1 }
+  }
+}

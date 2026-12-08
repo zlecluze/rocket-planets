@@ -1,18 +1,14 @@
 {
   "format_version": "1.20.10",
   "minecraft:recipe_shaped": {
-    "description": { "identifier": "rp:rocket" },
+    "description": { "identifier": "rp:rocket_earth" },
     "tags": ["crafting_table"],
-    "pattern": [
-      "I",
-      "B",
-      "N"
-    ],
+    "pattern": [ "I", "B", "G" ],
     "key": {
       "I": { "item": "minecraft:iron_block" },
       "B": { "item": "minecraft:blaze_rod" },
-      "N": { "item": "minecraft:iron_ingot" }
+      "G": { "item": "minecraft:lime_dye" }
     },
-    "result": { "item": "rp:rocket", "count": 1 }
+    "result": { "item": "rp:rocket_earth", "count": 1 }
   }
 }
