@@ -10,7 +10,7 @@
     "components": {
       "minecraft:icon": "rp_boss_sensor",
       "minecraft:display_name": {
-        "value": "Boss Sensor"
+        "value": "Boss Sensor (right-click on the Moon)"
       },
       "minecraft:max_stack_size": 1
     }

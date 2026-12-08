@@ -1,13 +1,27 @@
 {
   "format_version": "1.20.10",
   "minecraft:recipe_shaped": {
-    "description": { "identifier": "rp:guide_book" },
-    "tags": ["crafting_table"],
-    "pattern": [ "B", "C" ],
-    "key": {
-      "B": { "item": "minecraft:book" },
-      "C": { "item": "minecraft:compass" }
+    "description": {
+      "identifier": "rp:guide_book"
     },
-    "result": { "item": "rp:guide_book", "count": 1 }
+    "tags": [
+      "crafting_table"
+    ],
+    "pattern": [
+      "B",
+      "C"
+    ],
+    "key": {
+      "B": {
+        "item": "minecraft:book"
+      },
+      "C": {
+        "item": "minecraft:compass"
+      }
+    },
+    "result": {
+      "item": "rp:guide_book",
+      "count": 1
+    }
   }
 }

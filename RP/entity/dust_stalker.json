@@ -3,10 +3,18 @@
   "minecraft:client_entity": {
     "description": {
       "identifier": "rp:dust_stalker",
-      "materials": { "default": "entity_alphatest" },
-      "textures": { "default": "textures/entity/dust_stalker" },
-      "geometry": { "default": "geometry.rp_dust_stalker" },
-      "render_controllers": ["controller.render.default"]
+      "materials": {
+        "default": "entity_alphatest"
+      },
+      "textures": {
+        "default": "textures/entity/dust_stalker"
+      },
+      "geometry": {
+        "default": "geometry.rp_dust_stalker"
+      },
+      "render_controllers": [
+        "controller.render.default"
+      ]
     }
   }
 }

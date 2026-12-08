@@ -10,7 +10,7 @@
     "components": {
       "minecraft:icon": "rp_rocket_moon",
       "minecraft:display_name": {
-        "value": "Moon Rocket  (right-click for menu)"
+        "value": "Moon Rocket (right-click for menu)"
       },
       "minecraft:max_stack_size": 16
     }

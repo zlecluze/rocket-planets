@@ -10,7 +10,7 @@
     "components": {
       "minecraft:icon": "rp_rover_kit",
       "minecraft:display_name": {
-        "value": "Rover Kit"
+        "value": "Rover Kit (right-click to deploy)"
       },
       "minecraft:max_stack_size": 16
     }

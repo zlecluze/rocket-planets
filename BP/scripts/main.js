@@ -390,7 +390,7 @@ function guideForm(player, section) {
     },
     crafting: () => {
       new ActionFormData().title("Crafting & Gear")
-        .body("§eRecipes:\n§f- Launch Pad x3: 4 iron, 4 smooth stone, 1 redstone\n- Rockets: iron block + blaze rod + dye (lapis=moon, red=mars, lime=earth)\n- Rover Kit: 6 iron, 1 black wool, 1 redstone block\n- Space Suit: iron + cyan dye (helmet, chestplate, leggings, boots)\n- Boss Sensor: 4 gold, 4 eyes of ender, 1 compass\n\n§7Wear the Space Helmet on planets - without it you slowly freeze!")
+        .body("§eRecipes:\n§f- Launch Pad x3: 4 iron, 4 smooth stone, 1 redstone\n- Rockets: iron block + blaze rod + dye (lapis=moon, red=mars, lime=earth)\n- Rover Kit: 6 iron, 1 black wool, 1 redstone block\n- Space Suits: iron + dye - white=Moon, orange=Mars, black=Void (search 'Space Suit' in creative!)\n- Boss Sensor: 4 gold, 4 eyes of ender, 1 compass\n\n§7Wear the Space Helmet on planets - without it you slowly freeze!")
         .show(player);
     }
   };
@@ -400,8 +400,7 @@ function guideForm(player, section) {
 const SUIT_HELMETS = [
   "rp:moon_helmet",
   "rp:mars_helmet",
-  "rp:void_helmet",
-  "rp:space_helmet"
+  "rp:void_helmet"
 ];
 
 function wearingSpaceHelmet(player) {
@@ -598,4 +597,4 @@ system.runInterval(() => {
   }
 }, 400);
 
-console.warn("[Rocket Planets] script v3 loaded");
+console.warn("[My Rocket Planets] script v4 loaded");

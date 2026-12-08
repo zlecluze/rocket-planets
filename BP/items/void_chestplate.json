@@ -3,17 +3,34 @@
   "minecraft:item": {
     "description": {
       "identifier": "rp:void_chestplate",
-      "menu_category": { "category": "equipment" }
+      "menu_category": {
+        "category": "equipment"
+      }
     },
     "components": {
       "minecraft:icon": "rp_void_chestplate",
-      "minecraft:display_name": { "value": "Void Chestplate (black suit)" },
+      "minecraft:display_name": {
+        "value": "Space Suit Void Chestplate (black)"
+      },
       "minecraft:max_stack_size": 1,
-      "minecraft:wearable": { "slot": "slot.armor.chest" },
-      "minecraft:armor": { "protection": 9 },
-      "minecraft:durability": { "max_durability": 2200 },
+      "minecraft:wearable": {
+        "slot": "slot.armor.chest"
+      },
+      "minecraft:armor": {
+        "protection": 9
+      },
+      "minecraft:durability": {
+        "max_durability": 2200
+      },
       "minecraft:repairable": {
-        "repair_items": [ { "items": ["minecraft:iron_ingot"], "repair_amount": "context.other->q.remaining_durability" } ]
+        "repair_items": [
+          {
+            "items": [
+              "minecraft:iron_ingot"
+            ],
+            "repair_amount": "context.other->q.remaining_durability"
+          }
+        ]
       }
     }
   }

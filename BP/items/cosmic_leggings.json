@@ -10,7 +10,7 @@
     "components": {
       "minecraft:icon": "rp_cosmic_leggings",
       "minecraft:display_name": {
-        "value": "Cosmic Leggings"
+        "value": "Space Suit Cosmic Leggings"
       },
       "minecraft:max_stack_size": 1,
       "minecraft:wearable": {

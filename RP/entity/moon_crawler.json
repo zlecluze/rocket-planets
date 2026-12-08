@@ -3,10 +3,18 @@
   "minecraft:client_entity": {
     "description": {
       "identifier": "rp:moon_crawler",
-      "materials": { "default": "entity_alphatest" },
-      "textures": { "default": "textures/entity/moon_crawler" },
-      "geometry": { "default": "geometry.rp_moon_crawler" },
-      "render_controllers": ["controller.render.default"]
+      "materials": {
+        "default": "entity_alphatest"
+      },
+      "textures": {
+        "default": "textures/entity/moon_crawler"
+      },
+      "geometry": {
+        "default": "geometry.rp_moon_crawler"
+      },
+      "render_controllers": [
+        "controller.render.default"
+      ]
     }
   }
 }

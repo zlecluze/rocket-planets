@@ -10,7 +10,7 @@
     "components": {
       "minecraft:icon": "rp_cosmic_chestplate",
       "minecraft:display_name": {
-        "value": "Cosmic Chestplate"
+        "value": "Space Suit Cosmic Chestplate"
       },
       "minecraft:max_stack_size": 1,
       "minecraft:wearable": {

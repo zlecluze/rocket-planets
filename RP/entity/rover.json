@@ -3,10 +3,18 @@
   "minecraft:client_entity": {
     "description": {
       "identifier": "rp:rover",
-      "materials": { "default": "entity_alphatest" },
-      "textures": { "default": "textures/entity/rover" },
-      "geometry": { "default": "geometry.rp_rover" },
-      "render_controllers": ["controller.render.default"]
+      "materials": {
+        "default": "entity_alphatest"
+      },
+      "textures": {
+        "default": "textures/entity/rover"
+      },
+      "geometry": {
+        "default": "geometry.rp_rover"
+      },
+      "render_controllers": [
+        "controller.render.default"
+      ]
     }
   }
 }

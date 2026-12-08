@@ -10,7 +10,7 @@
     "components": {
       "minecraft:icon": "rp_rocket_mars",
       "minecraft:display_name": {
-        "value": "Mars Rocket  (right-click for menu)"
+        "value": "Mars Rocket (right-click for menu)"
       },
       "minecraft:max_stack_size": 16
     }

@@ -3,10 +3,18 @@
   "minecraft:client_entity": {
     "description": {
       "identifier": "rp:moon_wisp",
-      "materials": { "default": "entity_alphatest" },
-      "textures": { "default": "textures/entity/moon_wisp" },
-      "geometry": { "default": "geometry.rp_moon_wisp" },
-      "render_controllers": ["controller.render.default"]
+      "materials": {
+        "default": "entity_alphatest"
+      },
+      "textures": {
+        "default": "textures/entity/moon_wisp"
+      },
+      "geometry": {
+        "default": "geometry.rp_moon_wisp"
+      },
+      "render_controllers": [
+        "controller.render.default"
+      ]
     }
   }
 }

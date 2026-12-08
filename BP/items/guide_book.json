@@ -10,7 +10,7 @@
     "components": {
       "minecraft:icon": "rp_guide_book",
       "minecraft:display_name": {
-        "value": "Space Guide Book  (right-click to open)"
+        "value": "Space Guide Book (right-click to open)"
       },
       "minecraft:max_stack_size": 1
     }

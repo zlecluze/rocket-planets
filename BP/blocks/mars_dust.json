@@ -3,16 +3,25 @@
   "minecraft:block": {
     "description": {
       "identifier": "rp:mars_dust",
-      "menu_category": { "category": "construction" }
+      "menu_category": {
+        "category": "natural"
+      }
     },
     "components": {
-      "minecraft:destructible_by_mining": { "seconds_to_destroy": 0.5 },
-      "minecraft:destructible_by_explosion": { "explosion_resistance": 1 },
+      "minecraft:destructible_by_mining": {
+        "seconds_to_destroy": 0.5
+      },
+      "minecraft:destructible_by_explosion": {
+        "explosion_resistance": 0.0
+      },
       "minecraft:friction": 0.4,
       "minecraft:map_color": "#c96a3b",
       "minecraft:geometry": "minecraft:geometry.full_block",
       "minecraft:material_instances": {
-        "*": { "texture": "rp_mars_dust", "render_method": "opaque" }
+        "*": {
+          "texture": "rp_mars_dust",
+          "render_method": "opaque"
+        }
       }
     }
   }

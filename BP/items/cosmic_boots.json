@@ -10,7 +10,7 @@
     "components": {
       "minecraft:icon": "rp_cosmic_boots",
       "minecraft:display_name": {
-        "value": "Cosmic Boots"
+        "value": "Space Suit Cosmic Boots"
       },
       "minecraft:max_stack_size": 1,
       "minecraft:wearable": {

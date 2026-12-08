@@ -10,7 +10,7 @@
     "components": {
       "minecraft:icon": "rp_cosmic_helmet",
       "minecraft:display_name": {
-        "value": "Cosmic Helmet"
+        "value": "Space Suit Cosmic Helmet"
       },
       "minecraft:max_stack_size": 1,
       "minecraft:wearable": {

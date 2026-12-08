@@ -3,10 +3,18 @@
   "minecraft:client_entity": {
     "description": {
       "identifier": "rp:moon_villager",
-      "materials": { "default": "entity_alphatest" },
-      "textures": { "default": "textures/entity/moon_villager" },
-      "geometry": { "default": "geometry.rp_moon_villager" },
-      "render_controllers": ["controller.render.default"]
+      "materials": {
+        "default": "entity_alphatest"
+      },
+      "textures": {
+        "default": "textures/entity/moon_villager"
+      },
+      "geometry": {
+        "default": "geometry.rp_moon_villager"
+      },
+      "render_controllers": [
+        "controller.render.default"
+      ]
     }
   }
 }

@@ -3,10 +3,18 @@
   "minecraft:client_entity": {
     "description": {
       "identifier": "rp:rocket",
-      "materials": { "default": "entity_alphatest" },
-      "textures": { "default": "textures/entity/rocket" },
-      "geometry": { "default": "geometry.rp_rocket" },
-      "render_controllers": ["controller.render.default"]
+      "materials": {
+        "default": "entity_alphatest"
+      },
+      "textures": {
+        "default": "textures/entity/rocket"
+      },
+      "geometry": {
+        "default": "geometry.rp_rocket"
+      },
+      "render_controllers": [
+        "controller.render.default"
+      ]
     }
   }
 }

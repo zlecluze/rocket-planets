@@ -3,17 +3,34 @@
   "minecraft:item": {
     "description": {
       "identifier": "rp:void_boots",
-      "menu_category": { "category": "equipment" }
+      "menu_category": {
+        "category": "equipment"
+      }
     },
     "components": {
       "minecraft:icon": "rp_void_boots",
-      "minecraft:display_name": { "value": "Void Boots (black suit)" },
+      "minecraft:display_name": {
+        "value": "Space Suit Void Boots (black)"
+      },
       "minecraft:max_stack_size": 1,
-      "minecraft:wearable": { "slot": "slot.armor.feet" },
-      "minecraft:armor": { "protection": 6 },
-      "minecraft:durability": { "max_durability": 2200 },
+      "minecraft:wearable": {
+        "slot": "slot.armor.feet"
+      },
+      "minecraft:armor": {
+        "protection": 6
+      },
+      "minecraft:durability": {
+        "max_durability": 2200
+      },
       "minecraft:repairable": {
-        "repair_items": [ { "items": ["minecraft:iron_ingot"], "repair_amount": "context.other->q.remaining_durability" } ]
+        "repair_items": [
+          {
+            "items": [
+              "minecraft:iron_ingot"
+            ],
+            "repair_amount": "context.other->q.remaining_durability"
+          }
+        ]
       }
     }
   }

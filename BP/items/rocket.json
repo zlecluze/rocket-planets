@@ -3,11 +3,15 @@
   "minecraft:item": {
     "description": {
       "identifier": "rp:rocket",
-      "menu_category": { "category": "items" }
+      "menu_category": {
+        "category": "items"
+      }
     },
     "components": {
       "minecraft:icon": "rp_rocket",
-      "minecraft:display_name": { "value": "Classic Rocket (goes anywhere)" },
+      "minecraft:display_name": {
+        "value": "Classic Rocket (goes anywhere)"
+      },
       "minecraft:max_stack_size": 16
     }
   }

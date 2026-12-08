@@ -1,10 +1,28 @@
 {
   "format_version": "1.20.10",
   "minecraft:recipe_shaped": {
-    "description": { "identifier": "rp:mars_leggings" },
-    "tags": ["crafting_table"],
-    "pattern": [ "III", "IDI", "I I" ],
-    "key": { "I": { "item": "minecraft:iron_ingot" }, "D": { "item": "minecraft:orange_dye" } },
-    "result": { "item": "rp:mars_leggings", "count": 1 }
+    "description": {
+      "identifier": "rp:mars_leggings"
+    },
+    "tags": [
+      "crafting_table"
+    ],
+    "pattern": [
+      "III",
+      "IDI",
+      "I I"
+    ],
+    "key": {
+      "I": {
+        "item": "minecraft:iron_ingot"
+      },
+      "D": {
+        "item": "minecraft:orange_dye"
+      }
+    },
+    "result": {
+      "item": "rp:mars_leggings",
+      "count": 1
+    }
   }
 }

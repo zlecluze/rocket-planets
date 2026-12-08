@@ -1,9 +1,31 @@
 {
-  "format_version": [1, 1, 0],
-  "rp:moon_stone": { "sound": "stone", "textures": "rp_moon_stone" },
-  "rp:moon_dust": { "sound": "sand", "textures": "rp_moon_dust" },
-  "rp:mars_stone": { "sound": "stone", "textures": "rp_mars_stone" },
-  "rp:mars_dust": { "sound": "sand", "textures": "rp_mars_dust" },
-  "rp:launch_pad": { "sound": "metal", "textures": "rp_launch_pad" },
-  "rp:boss_brick": { "sound": "stone", "textures": "rp_boss_brick" }
+  "format_version": [
+    1,
+    1,
+    0
+  ],
+  "rp:moon_stone": {
+    "sound": "stone",
+    "textures": "rp_moon_stone"
+  },
+  "rp:moon_dust": {
+    "sound": "sand",
+    "textures": "rp_moon_dust"
+  },
+  "rp:mars_stone": {
+    "sound": "stone",
+    "textures": "rp_mars_stone"
+  },
+  "rp:mars_dust": {
+    "sound": "sand",
+    "textures": "rp_mars_dust"
+  },
+  "rp:launch_pad": {
+    "sound": "metal",
+    "textures": "rp_launch_pad"
+  },
+  "rp:boss_brick": {
+    "sound": "stone",
+    "textures": "rp_boss_brick"
+  }
 }
