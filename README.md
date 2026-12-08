@@ -18,7 +18,7 @@ A Minecraft Bedrock Edition add-on: launch rockets between Earth, the Moon and M
 
 ## Installation
 
-1. Download `rocket-planets.mcaddon` from this repo (open the file, then use **Download raw file**).
+1. Download `RocketPlanets-v3.mcaddon` from this repo (open the file, then use **Download raw file**).
 2. Open the `.mcaddon` file with Minecraft Bedrock Edition — it imports both packs automatically.
 3. In your world settings, enable **Rocket Planets BP** (behavior pack) and **Rocket Planets RP** (resource pack).
 4. No experimental toggles needed — the script uses the stable Script API (Minecraft 1.21+).
@@ -52,7 +52,7 @@ Cosmic gear cannot be crafted — it is only dropped by the Cosmic Overlord.
 ```
 BP/  behavior pack (entities, blocks, items, recipes, scripts)
 RP/  resource pack (textures, models, lang)
-rocket-planets.mcaddon  both packs zipped for one-click import
+RocketPlanets-v3.mcaddon  both packs zipped for one-click import
 ```
 
 ## Requirements
