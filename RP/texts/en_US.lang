@@ -1,5 +1,5 @@
-pack.name=Rocket Planets RP
-pack.description=Space Odyssey resource pack - textures and models for planets, mobs, rovers and rockets.
+pack.name=Rocket Planets RP (v3)
+pack.description=Rocket Planets v3 resource pack - textures, armor models and sounds for planets, mobs, rovers and rockets.
 
 block.rp:moon_stone.name=Moon Stone
 block.rp:moon_dust.name=Moon Dust
@@ -13,9 +13,9 @@ entity.rp:moon_crawler.name=Moon Crawler
 entity.rp:moon_wisp.name=Moon Wisp
 entity.rp:mars_scorcher.name=Mars Scorcher
 entity.rp:dust_stalker.name=Dust Stalker
+entity.rp:moon_villager.name=Moon Villager
 entity.rp:cosmic_overlord.name=Cosmic Overlord
 action.interact.ride=Ride Rover
-entity.rp:moon_villager.name=Moon Villager
 item.rp:rocket_moon.name=Moon Rocket
 item.rp:rocket_mars.name=Mars Rocket
 item.rp:rocket_earth.name=Earth Rocket
