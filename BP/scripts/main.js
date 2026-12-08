@@ -403,9 +403,20 @@ function wearingSpaceHelmet(player) {
   }
 }
 
-world.afterEvents.itemUse.subscribe((ev) => {
+const lastUseTime = new Map();
+
+function shouldHandleUse(player) {
+  const now = Date.now();
+  const last = lastUseTime.get(player.id) || 0;
+  if (now - last < 500) return false;
+  lastUseTime.set(player.id, now);
+  return true;
+}
+
+function handleItemUse(ev) {
   const player = ev.source;
   if (!player || player.typeId !== "minecraft:player") return;
+  if (!ev.itemStack || !shouldHandleUse(player)) return;
   const item = ev.itemStack.typeId;
   if (DESTINATIONS[item]) {
     showRocketMenu(player, item);
@@ -425,7 +436,17 @@ world.afterEvents.itemUse.subscribe((ev) => {
   } else if (item === "rp:guide_book") {
     guideForm(player, "main");
   }
-});
+}
+
+// itemUse fires when using the item in the air; itemUseOn fires when using it
+// while aiming at a block - e.g. looking down at the launch pad you stand on.
+// Listen to BOTH so the rocket menu always opens.
+world.afterEvents.itemUse.subscribe(handleItemUse);
+try {
+  world.afterEvents.itemUseOn.subscribe(handleItemUse);
+} catch (e) {
+  console.warn("[Rocket Planets] itemUseOn not available: " + e);
+}
 
 world.afterEvents.entityDie.subscribe((ev) => {
   const dead = ev.deadEntity;
@@ -457,7 +478,26 @@ world.afterEvents.playerSpawn.subscribe((ev) => {
     world.setDynamicProperty(key, true);
     player.runCommandAsync("give @s rp:guide_book 1").then(() => {
       player.sendMessage("§bYou received a §fSpace Guide Book§b! Right-click it to learn everything about space travel.");
-    }).catch(() => {});
+    }).catch(() => {
+      world.setDynamicProperty(key, false);
+    });
+  } else {
+    // Fallback: if the flag exists but the book is missing from the inventory,
+    // give a replacement on join.
+    try {
+      const inv = player.getComponent("minecraft:inventory");
+      if (inv && inv.container) {
+        let hasBook = false;
+        for (let i = 0; i < inv.container.size; i++) {
+          const it = inv.container.getItem(i);
+          if (it && it.typeId === "rp:guide_book") {
+            hasBook = true;
+            break;
+          }
+        }
+        if (!hasBook) player.runCommandAsync("give @s rp:guide_book 1").catch(() => {});
+      }
+    } catch (e) {}
   }
   player.sendMessage("§b§lROCKET PLANETS §r§7- Stand on a Launch Pad and right-click a rocket to open the travel menu!");
 });
