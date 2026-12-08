@@ -3,10 +3,10 @@
   "header": {
     "name": "pack.name",
     "description": "pack.description",
-    "uuid": "4ebfe868-037d-4989-b97b-85c659765b71",
+    "uuid": "97116666-ac37-4ed1-a730-5a9f902c8fe2",
     "version": [
       3,
-      3,
+      4,
       0
     ],
     "min_engine_version": [
@@ -18,28 +18,28 @@
   "modules": [
     {
       "type": "data",
-      "uuid": "7a9adb1d-af39-4f3f-97b9-f417f9ae7ffe",
+      "uuid": "2f4038e5-cde6-4e49-9e6f-7cda0e9332f7",
       "version": [
         3,
-        3,
+        4,
         0
       ]
     },
     {
       "type": "script",
       "language": "javascript",
-      "uuid": "85d46f14-e903-47a5-9379-8266b55fe184",
+      "uuid": "581c383b-bd67-465d-b587-a6d601526080",
       "entry": "scripts/main.js",
       "version": [
         3,
-        3,
+        4,
         0
       ]
     }
   ],
   "dependencies": [
     {
-      "uuid": "96d19b86-c626-4cbd-ac65-2b69020f9a12",
+      "uuid": "aaca2a23-993b-4414-b627-f06523cd0b7c",
       "version": [
         2,
         0,

@@ -3,10 +3,10 @@
   "header": {
     "name": "pack.name",
     "description": "pack.description",
-    "uuid": "96d19b86-c626-4cbd-ac65-2b69020f9a12",
+    "uuid": "aaca2a23-993b-4414-b627-f06523cd0b7c",
     "version": [
       3,
-      3,
+      4,
       0
     ],
     "min_engine_version": [
@@ -18,10 +18,10 @@
   "modules": [
     {
       "type": "resources",
-      "uuid": "91642e12-2683-4793-85ec-5f75c33a2bf1",
+      "uuid": "a7c35d87-24d1-4989-b178-b97a9143111a",
       "version": [
         3,
-        3,
+        4,
         0
       ]
     }
