@@ -35,17 +35,44 @@
     "rp_guide_book": {
       "textures": "textures/items/guide_book"
     },
-    "rp_space_helmet": {
-      "textures": "textures/items/space_helmet"
+    "rp_moon_helmet": {
+      "textures": "textures/items/moon_helmet"
     },
-    "rp_space_chestplate": {
-      "textures": "textures/items/space_chestplate"
+    "rp_moon_chestplate": {
+      "textures": "textures/items/moon_chestplate"
     },
-    "rp_space_leggings": {
-      "textures": "textures/items/space_leggings"
+    "rp_moon_leggings": {
+      "textures": "textures/items/moon_leggings"
     },
-    "rp_space_boots": {
-      "textures": "textures/items/space_boots"
+    "rp_moon_boots": {
+      "textures": "textures/items/moon_boots"
+    },
+    "rp_mars_helmet": {
+      "textures": "textures/items/mars_helmet"
+    },
+    "rp_mars_chestplate": {
+      "textures": "textures/items/mars_chestplate"
+    },
+    "rp_mars_leggings": {
+      "textures": "textures/items/mars_leggings"
+    },
+    "rp_mars_boots": {
+      "textures": "textures/items/mars_boots"
+    },
+    "rp_void_helmet": {
+      "textures": "textures/items/void_helmet"
+    },
+    "rp_void_chestplate": {
+      "textures": "textures/items/void_chestplate"
+    },
+    "rp_void_leggings": {
+      "textures": "textures/items/void_leggings"
+    },
+    "rp_void_boots": {
+      "textures": "textures/items/void_boots"
+    },
+    "rp_rocket": {
+      "textures": "textures/items/rocket"
     }
   }
 }

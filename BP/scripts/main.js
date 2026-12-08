@@ -9,6 +9,11 @@ const PLATFORM_RADIUS = 80;
 const PLATFORM_Y = 62;
 
 const DESTINATIONS = {
+  "rp:rocket": [
+    { id: MOON_DIM, name: "The Moon", icon: "Full Moon" },
+    { id: MARS_DIM, name: "Mars", icon: "Red Planet" },
+    { id: OVERWORLD_DIM, name: "Earth", icon: "Blue Planet" }
+  ],
   "rp:rocket_moon": [
     { id: MOON_DIM, name: "The Moon", icon: "Full Moon" },
     { id: OVERWORLD_DIM, name: "Earth", icon: "Blue Planet" }
@@ -392,12 +397,19 @@ function guideForm(player, section) {
   (forms[section] || forms.main)();
 }
 
+const SUIT_HELMETS = [
+  "rp:moon_helmet",
+  "rp:mars_helmet",
+  "rp:void_helmet",
+  "rp:space_helmet"
+];
+
 function wearingSpaceHelmet(player) {
   try {
     const eq = player.getComponent("minecraft:equippable");
     if (!eq) return true;
     const item = eq.getEquipment("Head");
-    return item && item.typeId === "rp:space_helmet";
+    return item && SUIT_HELMETS.includes(item.typeId);
   } catch (e) {
     return true;
   }
@@ -515,7 +527,7 @@ system.runInterval(() => {
           const hp = p.getComponent("minecraft:health");
           if (hp && hp.currentValue > 2) {
             p.applyDamage(1);
-            msg(p, "§bYou are freezing! Wear your Space Helmet!");
+            msg(p, "§bYou are freezing! Wear a space suit helmet (moon / mars / void)!");
           }
         } catch (e) {}
       }

@@ -28,11 +28,12 @@ A Minecraft Bedrock Edition add-on: launch rockets between Earth, the Moon and M
 | Item | Recipe |
 |------|--------|
 | **Launch Pad** ×3 | 4× Iron Ingot, 4× Smooth Stone, 1× Redstone |
+| **Classic Rocket** (goes anywhere) | Iron Block + Blaze Rod + Iron Ingot
 | **Moon Rocket** | Iron Block + Blaze Rod + Lapis Lazuli |
 | **Mars Rocket** | Iron Block + Blaze Rod + Red Dye |
 | **Earth Rocket** | Iron Block + Blaze Rod + Lime Dye |
 | **Rover Kit** | 6× Iron Ingot, 1× Black Wool, 1× Redstone Block |
-| **Space Suit** | Iron Ingots + Cyan Dye (helmet / chestplate / leggings / boots) |
+| **Planet Suits** | Iron Ingots + matching Dye: Moon Suit (white dye), Mars Suit (orange dye), Void Suit (black dye — strongest) |
 | **Boss Sensor** | 4× Gold Ingot, 4× Eye of Ender, 1× Compass |
 | **Guide Book** | 1× Book, 1× Compass |
 

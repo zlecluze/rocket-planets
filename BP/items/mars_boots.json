@@ -1,0 +1,20 @@
+{
+  "format_version": "1.20.50",
+  "minecraft:item": {
+    "description": {
+      "identifier": "rp:mars_boots",
+      "menu_category": { "category": "equipment" }
+    },
+    "components": {
+      "minecraft:icon": "rp_mars_boots",
+      "minecraft:display_name": { "value": "Mars Boots (orange suit)" },
+      "minecraft:max_stack_size": 1,
+      "minecraft:wearable": { "slot": "slot.armor.feet" },
+      "minecraft:armor": { "protection": 4 },
+      "minecraft:durability": { "max_durability": 1400 },
+      "minecraft:repairable": {
+        "repair_items": [ { "items": ["minecraft:iron_ingot"], "repair_amount": "context.other->q.remaining_durability" } ]
+      }
+    }
+  }
+}
