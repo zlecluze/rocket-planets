@@ -18,7 +18,7 @@ import zipfile
 # ----------------------------------------------------------------------------
 # Build configuration
 # ----------------------------------------------------------------------------
-VERSION = [4, 0, 0]
+VERSION = [4, 1, 0]
 VERSION_STR = ".".join(str(v) for v in VERSION)
 MIN_ENGINE = [1, 20, 60]
 
@@ -28,11 +28,11 @@ PACK_DESC_BP = "My Rocket Planets v%s - rockets, planets, suits, rovers, mobs an
 PACK_DESC_RP = "My Rocket Planets v%s - textures, armor models and sounds for planets, mobs, rovers and rockets." % VERSION_STR
 
 # Fresh UUIDs for this pack family (never reuse across pack families!)
-BP_HEADER_UUID = "7d3c1a24-9b5e-4f80-a2c1-3e6f5a8d90b1"
-BP_DATA_UUID = "c4e8f2b7-1d69-4a03-8b7c-92f4a5d6e803"
-BP_SCRIPT_UUID = "a9f2b6d3-47c8-4e15-9d20-6b8e3c7f14a5"
-RP_HEADER_UUID = "e2b7d948-5c31-4fa6-8d19-04b6a7e3c258"
-RP_RES_UUID = "3f6a8c15-d72e-4b90-a4e3-17c9d5b6f842"
+BP_HEADER_UUID = "1f8a4c62-7e93-4bd5-9026-4a7c8d1e5f30"
+BP_DATA_UUID = "b5e29d74-3f81-46ca-9e50-8d2b6c4a1977"
+BP_SCRIPT_UUID = "63c9f1b8-5a24-47de-8b13-9e6d2f704c58"
+RP_HEADER_UUID = "9742d6e8-1cb5-4a39-8f70-25b9e3d6a1c4"
+RP_RES_UUID = "4a08e5f2-6d97-4c1b-b3e4-72f8a90c6d15"
 
 SCRIPT_DEP_SERVER = "1.9.0"
 SCRIPT_DEP_UI = "1.0.0"
