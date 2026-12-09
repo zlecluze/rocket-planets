@@ -160,12 +160,26 @@ function lookAngles(from, to) {
 function onLaunchPad(player) {
   const dim = player.dimension;
   const loc = player.location;
-  try {
-    const b = dim.getBlock({ x: Math.floor(loc.x), y: Math.floor(loc.y) - 1, z: Math.floor(loc.z) });
-    if (b && b.typeId === "rp:launch_pad") {
-      return { x: Math.floor(loc.x), y: Math.floor(loc.y) - 1, z: Math.floor(loc.z) };
+  const bx = Math.floor(loc.x), bz = Math.floor(loc.z);
+  // Scan a few Y candidates and the 3x3 area around the player's feet so
+  // position rounding, sneaking, or standing on the pad edge can't break
+  // launch-pad detection.
+  const yCands = [Math.round(loc.y) - 1, Math.floor(loc.y) - 1, Math.floor(loc.y)];
+  const seen = new Set();
+  for (const py of yCands) {
+    for (let dx = -1; dx <= 1; dx++) {
+      for (let dz = -1; dz <= 1; dz++) {
+        const p = { x: bx + dx, y: py, z: bz + dz };
+        const key = p.x + "," + p.y + "," + p.z;
+        if (seen.has(key)) continue;
+        seen.add(key);
+        try {
+          const b = dim.getBlock(p);
+          if (b && b.typeId === "rp:launch_pad") return p;
+        } catch (e) {}
+      }
     }
-  } catch (e) {}
+  }
   return null;
 }
 
