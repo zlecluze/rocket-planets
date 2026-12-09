@@ -143,6 +143,7 @@ function ensurePlanetBuilt(dimId) {
   const dim = world.getDimension(dimId);
   if (dimId === MOON_DIM) {
     buildFlatPlanet(dim, "rp:moon_built", "moon_stone", "moon_dust", ["moon_crawler", "moon_wisp"]);
+    run(dim, `fill -5 54 -5 5 80 5 air`);
   } else if (dimId === MARS_DIM) {
     buildFlatPlanet(dim, "rp:mars_built", "mars_stone", "mars_dust", ["mars_scorcher", "dust_stalker"]);
   }
@@ -544,12 +545,18 @@ system.runInterval(() => {
           }
         } catch (e) {}
       }
+      // No sunlight in these dimensions - keep planets brightly lit with a
+      // seamless night-vision refresh (no particles).
+      run(p.dimension, `effect @a[name="${p.name}"] night_vision 12 0 true`);
     }
   }
   const endDim = world.getDimension(MOON_DIM);
   for (const e of endDim.getEntities({ type: "minecraft:ender_dragon" })) {
     e.remove();
   }
+  // Purge the End's exit-portal beacon (the purple light column) so the
+  // Moon's sky stays clean.
+  run(endDim, `fill -5 54 -5 5 80 5 air`);
 }, 60);
 
 system.runInterval(() => {
