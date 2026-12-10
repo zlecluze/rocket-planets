@@ -559,6 +559,11 @@ world.afterEvents.entityDie.subscribe((ev) => {
 
 world.afterEvents.playerSpawn.subscribe((ev) => {
   const player = ev.player;
+  // Build both planets in the background as soon as anyone spawns, so the
+  // first rocket launch has no wait at all. One-time flags inside
+  // ensurePlanetBuilt make repeated calls do nothing.
+  ensurePlanetBuilt(MOON_DIM);
+  ensurePlanetBuilt(MARS_DIM);
   if (!ev.initialSpawn) return;
   const key = `rp:book_${player.id}`;
   if (world.getDynamicProperty(key) !== true) {
@@ -620,7 +625,13 @@ system.runInterval(() => {
   run(endDim, `fill -8 54 -8 8 80 8 air`);
 }, 60);
 
+let planetsPrebuilt = false;
 system.runInterval(() => {
+  if (!planetsPrebuilt) {
+    planetsPrebuilt = true;
+    ensurePlanetBuilt(MOON_DIM);
+    ensurePlanetBuilt(MARS_DIM);
+  }
   trySpawnBoss();
   if (world.getDynamicProperty("rp:lair_x") === undefined) {
     for (const p of world.getAllPlayers()) {
