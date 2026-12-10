@@ -1,0 +1,37 @@
+{
+  "format_version": "1.20.50",
+  "minecraft:item": {
+    "description": {
+      "identifier": "rp:mars_helmet",
+      "menu_category": {
+        "category": "equipment"
+      }
+    },
+    "components": {
+      "minecraft:icon": "rp_mars_helmet",
+      "minecraft:display_name": {
+        "value": "Space Suit Mars Helmet (orange)"
+      },
+      "minecraft:max_stack_size": 1,
+      "minecraft:wearable": {
+        "slot": "slot.armor.head"
+      },
+      "minecraft:armor": {
+        "protection": 5
+      },
+      "minecraft:durability": {
+        "max_durability": 1400
+      },
+      "minecraft:repairable": {
+        "repair_items": [
+          {
+            "items": [
+              "minecraft:iron_ingot"
+            ],
+            "repair_amount": "context.other->q.remaining_durability"
+          }
+        ]
+      }
+    }
+  }
+}

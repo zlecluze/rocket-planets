@@ -1,0 +1,18 @@
+{
+  "format_version": "1.20.50",
+  "minecraft:item": {
+    "description": {
+      "identifier": "rp:boss_sensor",
+      "menu_category": {
+        "category": "equipment"
+      }
+    },
+    "components": {
+      "minecraft:icon": "rp_boss_sensor",
+      "minecraft:display_name": {
+        "value": "Boss Sensor (right-click on the Moon)"
+      },
+      "minecraft:max_stack_size": 1
+    }
+  }
+}

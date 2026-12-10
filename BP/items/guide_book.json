@@ -1,0 +1,18 @@
+{
+  "format_version": "1.20.50",
+  "minecraft:item": {
+    "description": {
+      "identifier": "rp:guide_book",
+      "menu_category": {
+        "category": "items"
+      }
+    },
+    "components": {
+      "minecraft:icon": "rp_guide_book",
+      "minecraft:display_name": {
+        "value": "Space Guide Book (right-click to open)"
+      },
+      "minecraft:max_stack_size": 1
+    }
+  }
+}

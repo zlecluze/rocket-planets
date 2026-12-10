@@ -1,0 +1,37 @@
+{
+  "format_version": "1.20.50",
+  "minecraft:item": {
+    "description": {
+      "identifier": "rp:moon_helmet",
+      "menu_category": {
+        "category": "equipment"
+      }
+    },
+    "components": {
+      "minecraft:icon": "rp_moon_helmet",
+      "minecraft:display_name": {
+        "value": "Space Suit Moon Helmet (white)"
+      },
+      "minecraft:max_stack_size": 1,
+      "minecraft:wearable": {
+        "slot": "slot.armor.head"
+      },
+      "minecraft:armor": {
+        "protection": 4
+      },
+      "minecraft:durability": {
+        "max_durability": 1000
+      },
+      "minecraft:repairable": {
+        "repair_items": [
+          {
+            "items": [
+              "minecraft:iron_ingot"
+            ],
+            "repair_amount": "context.other->q.remaining_durability"
+          }
+        ]
+      }
+    }
+  }
+}

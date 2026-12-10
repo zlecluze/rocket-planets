@@ -1,0 +1,20 @@
+{
+  "format_version": "1.10.0",
+  "minecraft:client_entity": {
+    "description": {
+      "identifier": "rp:mars_scorcher",
+      "materials": {
+        "default": "entity_alphatest"
+      },
+      "textures": {
+        "default": "textures/entity/mars_scorcher"
+      },
+      "geometry": {
+        "default": "geometry.rp_mars_scorcher"
+      },
+      "render_controllers": [
+        "controller.render.default"
+      ]
+    }
+  }
+}

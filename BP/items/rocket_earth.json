@@ -1,0 +1,18 @@
+{
+  "format_version": "1.20.50",
+  "minecraft:item": {
+    "description": {
+      "identifier": "rp:rocket_earth",
+      "menu_category": {
+        "category": "items"
+      }
+    },
+    "components": {
+      "minecraft:icon": "rp_rocket_earth",
+      "minecraft:display_name": {
+        "value": "Earth Rocket (right-click for menu)"
+      },
+      "minecraft:max_stack_size": 16
+    }
+  }
+}

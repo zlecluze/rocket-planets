@@ -1,0 +1,31 @@
+{
+  "format_version": "1.20.10",
+  "minecraft:recipe_shaped": {
+    "description": {
+      "identifier": "rp:rocket_mars"
+    },
+    "tags": [
+      "crafting_table"
+    ],
+    "pattern": [
+      "I",
+      "B",
+      "R"
+    ],
+    "key": {
+      "I": {
+        "item": "minecraft:iron_block"
+      },
+      "B": {
+        "item": "minecraft:blaze_rod"
+      },
+      "R": {
+        "item": "minecraft:red_dye"
+      }
+    },
+    "result": {
+      "item": "rp:rocket_mars",
+      "count": 1
+    }
+  }
+}

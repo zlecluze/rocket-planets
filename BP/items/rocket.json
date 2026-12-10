@@ -8,18 +8,11 @@
       }
     },
     "components": {
-      "minecraft:icon": {
-        "texture": "rocket"
-      },
+      "minecraft:icon": "rp_rocket",
       "minecraft:display_name": {
-        "value": "item.rp:rocket.name"
+        "value": "Classic Rocket (goes anywhere)"
       },
-      "minecraft:max_stack_size": 1,
-      "minecraft:durability": {
-        "max_durability": 64
-      },
-      "minecraft:hand_equipped": true,
-      "minecraft:hover_text_color": "aqua"
+      "minecraft:max_stack_size": 16
     }
   }
 }

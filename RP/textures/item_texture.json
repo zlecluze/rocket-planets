@@ -1,8 +1,77 @@
 {
-  "resource_pack_name": "rocket_planets",
+  "resource_pack_name": "rp_odyssey",
   "texture_name": "atlas.items",
   "texture_data": {
-    "rocket": {
+    "rp_boss_sensor": {
+      "textures": "textures/items/boss_sensor"
+    },
+    "rp_rover_kit": {
+      "textures": "textures/items/rover_kit"
+    },
+    "rp_cosmic_helmet": {
+      "textures": "textures/items/cosmic_helmet"
+    },
+    "rp_cosmic_chestplate": {
+      "textures": "textures/items/cosmic_chestplate"
+    },
+    "rp_cosmic_leggings": {
+      "textures": "textures/items/cosmic_leggings"
+    },
+    "rp_cosmic_boots": {
+      "textures": "textures/items/cosmic_boots"
+    },
+    "rp_cosmic_blade": {
+      "textures": "textures/items/cosmic_blade"
+    },
+    "rp_rocket_moon": {
+      "textures": "textures/items/rocket_moon"
+    },
+    "rp_rocket_mars": {
+      "textures": "textures/items/rocket_mars"
+    },
+    "rp_rocket_earth": {
+      "textures": "textures/items/rocket_earth"
+    },
+    "rp_guide_book": {
+      "textures": "textures/items/guide_book"
+    },
+    "rp_moon_helmet": {
+      "textures": "textures/items/moon_helmet"
+    },
+    "rp_moon_chestplate": {
+      "textures": "textures/items/moon_chestplate"
+    },
+    "rp_moon_leggings": {
+      "textures": "textures/items/moon_leggings"
+    },
+    "rp_moon_boots": {
+      "textures": "textures/items/moon_boots"
+    },
+    "rp_mars_helmet": {
+      "textures": "textures/items/mars_helmet"
+    },
+    "rp_mars_chestplate": {
+      "textures": "textures/items/mars_chestplate"
+    },
+    "rp_mars_leggings": {
+      "textures": "textures/items/mars_leggings"
+    },
+    "rp_mars_boots": {
+      "textures": "textures/items/mars_boots"
+    },
+    "rp_void_helmet": {
+      "textures": "textures/items/void_helmet"
+    },
+    "rp_void_chestplate": {
+      "textures": "textures/items/void_chestplate"
+    },
+    "rp_void_leggings": {
+      "textures": "textures/items/void_leggings"
+    },
+    "rp_void_boots": {
+      "textures": "textures/items/void_boots"
+    },
+    "rp_rocket": {
       "textures": "textures/items/rocket"
     }
   }

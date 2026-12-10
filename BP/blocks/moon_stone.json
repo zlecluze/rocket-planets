@@ -1,10 +1,10 @@
 {
-  "format_version": "1.20.50",
+  "format_version": "1.20.10",
   "minecraft:block": {
     "description": {
-      "identifier": "rp:mars_rock",
+      "identifier": "rp:moon_stone",
       "menu_category": {
-        "category": "nature"
+        "category": "construction"
       }
     },
     "components": {
@@ -12,14 +12,14 @@
         "seconds_to_destroy": 1.5
       },
       "minecraft:destructible_by_explosion": {
-        "explosion_resistance": 6
+        "explosion_resistance": 6.0
       },
-      "minecraft:friction": 0.9,
-      "minecraft:map_color": "#b5502e",
+      "minecraft:friction": 0.4,
+      "minecraft:map_color": "#8a8f98",
       "minecraft:geometry": "minecraft:geometry.full_block",
       "minecraft:material_instances": {
         "*": {
-          "texture": "mars_rock",
+          "texture": "rp_moon_stone",
           "render_method": "opaque"
         }
       }

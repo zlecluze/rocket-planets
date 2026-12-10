@@ -1,0 +1,20 @@
+{
+  "format_version": "1.10.0",
+  "minecraft:client_entity": {
+    "description": {
+      "identifier": "rp:cosmic_overlord",
+      "materials": {
+        "default": "entity_alphatest"
+      },
+      "textures": {
+        "default": "textures/entity/cosmic_overlord"
+      },
+      "geometry": {
+        "default": "geometry.rp_cosmic_overlord"
+      },
+      "render_controllers": [
+        "controller.render.default"
+      ]
+    }
+  }
+}

@@ -3,32 +3,56 @@
   "header": {
     "name": "pack.name",
     "description": "pack.description",
-    "uuid": "d8aada5e-8812-4c38-9652-cfede5c5de73",
-    "version": [1, 0, 0],
-    "min_engine_version": [1, 20, 0]
+    "uuid": "1f8a4c62-7e93-4bd5-9026-4a7c8d1e5f30",
+    "version": [
+      4,
+      2,
+      3
+    ],
+    "min_engine_version": [
+      1,
+      20,
+      60
+    ]
   },
   "modules": [
     {
       "type": "data",
-      "uuid": "f794103f-c0bf-4fd6-a843-f1b71d02eeee",
-      "version": [1, 0, 0]
+      "uuid": "b5e29d74-3f81-46ca-9e50-8d2b6c4a1977",
+      "version": [
+        4,
+        2,
+        3
+      ]
     },
     {
       "type": "script",
-      "language": "javascript",
-      "uuid": "91574220-c42d-43ef-af6e-32b4a16ad3f0",
+      "uuid": "63c9f1b8-5a24-47de-8b13-9e6d2f704c58",
+      "version": [
+        4,
+        2,
+        3
+      ],
       "entry": "scripts/main.js",
-      "version": [1, 0, 0]
+      "language": "javascript"
     }
   ],
   "dependencies": [
     {
-      "uuid": "7e5d1fc8-8098-4e81-8e3d-6f578e94c826",
-      "version": [1, 0, 0]
+      "uuid": "9742d6e8-1cb5-4a39-8f70-25b9e3d6a1c4",
+      "version": [
+        4,
+        2,
+        3
+      ]
     },
     {
       "module_name": "@minecraft/server",
       "version": "1.9.0"
+    },
+    {
+      "module_name": "@minecraft/server-ui",
+      "version": "1.0.0"
     }
   ]
 }
