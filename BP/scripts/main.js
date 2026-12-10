@@ -142,10 +142,25 @@ function buildFlatPlanet(dim, key, stone, dust, mobTypes) {
 function ensurePlanetBuilt(dimId) {
   const dim = world.getDimension(dimId);
   if (dimId === MOON_DIM) {
-    buildFlatPlanet(dim, "rp:moon_built", "moon_stone", "moon_dust", ["moon_crawler", "moon_wisp"]);
-    run(dim, `fill -5 54 -5 5 80 5 air`);
+    buildFlatPlanet(dim, "rp:moon_built_v2", "moon_stone", "moon_dust", ["moon_crawler", "moon_wisp"]);
+    // Remove the End's exit-portal beacon (the purple light column) and
+    // force-load the area so the purge always works.
+    run(dim, `fill -8 54 -8 8 80 8 air`);
+    if (world.getDynamicProperty("rp:ta_purge") !== true) {
+      world.setDynamicProperty("rp:ta_purge", true);
+      run(dim, `tickingarea add circle 0 60 0 4 rp_purge`);
+    }
   } else if (dimId === MARS_DIM) {
-    buildFlatPlanet(dim, "rp:mars_built", "mars_stone", "mars_dust", ["mars_scorcher", "dust_stalker"]);
+    buildFlatPlanet(dim, "rp:mars_built_v2", "mars_stone", "mars_dust", ["mars_scorcher", "dust_stalker"]);
+    // Carve away Nether terrain above and around the Mars platform so it
+    // reads as an open red desert instead of a cave in the Nether.
+    for (let y = 64; y <= 100; y++) {
+      run(dim, `fill 120 ${y} 120 280 ${y} 280 air`);
+      run(dim, `fill 104 ${y} 104 296 ${y} 119 air`);
+      run(dim, `fill 104 ${y} 280 296 ${y} 295 air`);
+      run(dim, `fill 104 ${y} 120 119 ${y} 279 air`);
+      run(dim, `fill 280 ${y} 120 295 ${y} 279 air`);
+    }
   }
   return dim;
 }
@@ -202,6 +217,20 @@ function showRocketMenu(player, itemId) {
       doLaunch(player, itemId, dest);
     });
   }, 1);
+}
+
+function waitForGround(dim, landing, cb, tries) {
+  tries = tries || 0;
+  let ready = false;
+  try {
+    const b = dim.getBlock({ x: Math.floor(landing.x), y: Math.floor(landing.y) - 1, z: Math.floor(landing.z) });
+    ready = !!(b && b.typeId === "rp:launch_pad");
+  } catch (e) {}
+  if (ready || tries > 300) {
+    cb();
+    return;
+  }
+  system.runTimeout(() => waitForGround(dim, landing, cb, tries + 1), 10);
 }
 
 function doLaunch(player, itemId, dest) {
@@ -285,12 +314,26 @@ function doLaunch(player, itemId, dest) {
       } else {
         landing = planetPadLocation(dest.id);
       }
-      player.teleport({ x: landing.x, y: landing.y, z: landing.z }, { dimension: destDim });
-      run(playerDim, `camera @a[name="${player.name}"] clear`);
-      msg(player, `§aWelcome to ${dest.name}!`);
-      if (dest.id === OVERWORLD_DIM && hx0(player)) msg(player, "§7You landed back on your launch pad.");
-      if (dest.id === MOON_DIM) msg(player, "§7Look for the glowing towers - Moon Villagers live below them...");
-      if (dest.id === MARS_DIM) msg(player, "§7Watch out for Scorchers! Craft a Space Suit before exploring.");
+      const arrive = () => {
+        player.teleport({ x: landing.x, y: landing.y, z: landing.z }, { dimension: destDim });
+        // Clear the cinematic camera in BOTH dimensions: @a only matches
+        // players in the dimension the command runs in, so clearing only in
+        // the origin dimension left the camera stuck in space.
+        run(destDim, `camera @a[name="${player.name}"] clear`);
+        run(playerDim, `camera @a[name="${player.name}"] clear`);
+        msg(player, `§aWelcome to ${dest.name}!`);
+        if (dest.id === OVERWORLD_DIM && hx0(player)) msg(player, "§7You landed back on your launch pad.");
+        if (dest.id === MOON_DIM) msg(player, "§7Look for the glowing towers - Moon Villagers live below them...");
+        if (dest.id === MARS_DIM) msg(player, "§7Watch out for Scorchers! Craft a Space Suit before exploring.");
+      };
+      if (dest.id === OVERWORLD_DIM) {
+        arrive();
+      } else {
+        // First visit: the planet surface is built with queued fill commands,
+        // so wait until the ground under the landing pad really exists -
+        // otherwise the player arrives over the void.
+        waitForGround(destDim, landing, arrive);
+      }
     }, 150);
   }, 60);
 }
@@ -556,7 +599,7 @@ system.runInterval(() => {
   }
   // Purge the End's exit-portal beacon (the purple light column) so the
   // Moon's sky stays clean.
-  run(endDim, `fill -5 54 -5 5 80 5 air`);
+  run(endDim, `fill -8 54 -8 8 80 8 air`);
 }, 60);
 
 system.runInterval(() => {
