@@ -219,7 +219,7 @@ function showRocketMenu(player, itemId) {
   }, 1);
 }
 
-function waitForGround(dim, landing, cb, tries) {
+function waitForGround(player, dim, landing, cb, tries) {
   tries = tries || 0;
   let ready = false;
   try {
@@ -230,7 +230,8 @@ function waitForGround(dim, landing, cb, tries) {
     cb();
     return;
   }
-  system.runTimeout(() => waitForGround(dim, landing, cb, tries + 1), 10);
+  if (tries % 4 === 0) msg(player, "\u00a77Preparing the planet's surface...");
+  system.runTimeout(() => waitForGround(player, dim, landing, cb, tries + 1), 10);
 }
 
 function doLaunch(player, itemId, dest) {
@@ -269,10 +270,50 @@ function doLaunch(player, itemId, dest) {
     msg(player, "§c§lLIFTOFF!");
     let h = 0;
     let rocketAlive = true;
+    let finished = false;
+    let rise;
     const ring = [[1, 0], [-1, 0], [0, 1], [0, -1], [1, 1], [-1, -1], [1, -1], [-1, 1]];
-    const rise = system.runInterval(() => {
+    // Ends the launch scene: fades the rocket out (no fake explosion),
+    // pans the camera up to the sky and prepares the destination.
+    const finish = () => {
+      if (finished) return;
+      finished = true;
+      system.clearRun(rise);
+      try {
+        if (rocket) rocket.remove();
+      } catch (e) {}
+      run(playerDim, `particle minecraft:basic_smoke_particle ${px} ${py + 42} ${pz}`);
+      run(playerDim, `camera @a[name="${player.name}"] set minecraft:free ease 3 linear pos ${cam.x} ${cam.y} ${cam.z} rot -35 ${a.yaw}`);
+      msg(player, "\u00a7bOrbit achieved!");
+      player.runCommandAsync(`clear @s ${itemId} 0 1`).catch(() => {});
+      const destDim = ensurePlanetBuilt(dest.id);
+      let landing;
+      if (dest.id === OVERWORLD_DIM) {
+        landing = earthLandingLocation(player);
+      } else {
+        landing = planetPadLocation(dest.id);
+      }
+      const arrive = () => {
+        player.teleport({ x: landing.x, y: landing.y, z: landing.z }, { dimension: destDim });
+        run(destDim, `camera @a[name="${player.name}"] clear`);
+        run(playerDim, `camera @a[name="${player.name}"] clear`);
+        msg(player, `\u00a7aWelcome to ${dest.name}!`);
+        if (dest.id === OVERWORLD_DIM && hx0(player)) msg(player, "\u00a77You landed back on your launch pad.");
+        if (dest.id === MOON_DIM) msg(player, "\u00a77Look for the glowing towers - Moon Villagers live below them...");
+        if (dest.id === MARS_DIM) msg(player, "\u00a77Watch out for Scorchers! Craft a Space Suit before exploring.");
+      };
+      if (dest.id === OVERWORLD_DIM) {
+        system.runTimeout(arrive, 10);
+      } else {
+        // First visit: the planet surface is built with queued fill commands,
+        // so wait until the ground under the landing pad really exists -
+        // otherwise the player arrives over the void.
+        waitForGround(player, destDim, landing, arrive);
+      }
+    };
+    rise = system.runInterval(() => {
       if (h > 44) {
-        system.clearRun(rise);
+        finish();
         return;
       }
       h += 0.8;
@@ -300,41 +341,9 @@ function doLaunch(player, itemId, dest) {
       }
     }, 2);
 
-    system.runTimeout(() => {
-      system.clearRun(rise);
-      try {
-        if (rocket) rocket.remove();
-      } catch (e) {}
-      run(playerDim, `particle minecraft:huge_explosion_emitter ${px} ${py + 40} ${pz}`);
-      player.runCommandAsync(`clear @s ${itemId} 0 1`).catch(() => {});
-      const destDim = ensurePlanetBuilt(dest.id);
-      let landing;
-      if (dest.id === OVERWORLD_DIM) {
-        landing = earthLandingLocation(player);
-      } else {
-        landing = planetPadLocation(dest.id);
-      }
-      const arrive = () => {
-        player.teleport({ x: landing.x, y: landing.y, z: landing.z }, { dimension: destDim });
-        // Clear the cinematic camera in BOTH dimensions: @a only matches
-        // players in the dimension the command runs in, so clearing only in
-        // the origin dimension left the camera stuck in space.
-        run(destDim, `camera @a[name="${player.name}"] clear`);
-        run(playerDim, `camera @a[name="${player.name}"] clear`);
-        msg(player, `§aWelcome to ${dest.name}!`);
-        if (dest.id === OVERWORLD_DIM && hx0(player)) msg(player, "§7You landed back on your launch pad.");
-        if (dest.id === MOON_DIM) msg(player, "§7Look for the glowing towers - Moon Villagers live below them...");
-        if (dest.id === MARS_DIM) msg(player, "§7Watch out for Scorchers! Craft a Space Suit before exploring.");
-      };
-      if (dest.id === OVERWORLD_DIM) {
-        arrive();
-      } else {
-        // First visit: the planet surface is built with queued fill commands,
-        // so wait until the ground under the landing pad really exists -
-        // otherwise the player arrives over the void.
-        waitForGround(destDim, landing, arrive);
-      }
-    }, 150);
+    // Safety: make sure the launch scene always finishes even if
+    // the rise loop is interrupted.
+    system.runTimeout(finish, 400);
   }, 60);
 }
 
