@@ -154,12 +154,18 @@ function ensurePlanetBuilt(dimId) {
     buildFlatPlanet(dim, "rp:mars_built_v2", "mars_stone", "mars_dust", ["mars_scorcher", "dust_stalker"]);
     // Carve away Nether terrain above and around the Mars platform so it
     // reads as an open red desert instead of a cave in the Nether.
-    for (let y = 64; y <= 100; y++) {
-      run(dim, `fill 120 ${y} 120 280 ${y} 280 air`);
-      run(dim, `fill 104 ${y} 104 296 ${y} 119 air`);
-      run(dim, `fill 104 ${y} 280 296 ${y} 295 air`);
-      run(dim, `fill 104 ${y} 120 119 ${y} 279 air`);
-      run(dim, `fill 280 ${y} 120 295 ${y} 279 air`);
+    // Fewer, bigger fills (respecting the 32768-block command limit) make
+    // first arrival much faster.
+    for (let y = 64; y <= 88; y += 4) {
+      const y2 = Math.min(y + 3, 88);
+      run(dim, `fill 120 ${y} 120 200 ${y2} 200 air`);
+      run(dim, `fill 201 ${y} 120 280 ${y2} 200 air`);
+      run(dim, `fill 120 ${y} 201 200 ${y2} 280 air`);
+      run(dim, `fill 201 ${y} 201 280 ${y2} 280 air`);
+      run(dim, `fill 104 ${y} 104 296 ${y2} 119 air`);
+      run(dim, `fill 104 ${y} 280 296 ${y2} 295 air`);
+      run(dim, `fill 104 ${y} 120 119 ${y2} 279 air`);
+      run(dim, `fill 280 ${y} 120 295 ${y2} 279 air`);
     }
   }
   return dim;
@@ -246,6 +252,10 @@ function doLaunch(player, itemId, dest) {
     world.setDynamicProperty("rp:home_y", pad.y);
     world.setDynamicProperty("rp:home_z", pad.z);
   }
+  // Start building the destination right away: first visits queue hundreds
+  // of fill commands, and the ~10 second launch cinematic is the perfect
+  // time to process them. By "Orbit achieved!" the planet is usually done.
+  const destDim = ensurePlanetBuilt(dest.id);
   const px = pad.x + 0.5, py = pad.y + 1, pz = pad.z + 0.5;
   const cam = { x: px + 14, y: py + 2, z: pz + 8 };
   const a = lookAngles(cam, { x: px, y: py + 3, z: pz });
@@ -286,7 +296,6 @@ function doLaunch(player, itemId, dest) {
       run(playerDim, `camera @a[name="${player.name}"] set minecraft:free ease 3 linear pos ${cam.x} ${cam.y} ${cam.z} rot -35 ${a.yaw}`);
       msg(player, "\u00a7bOrbit achieved!");
       player.runCommandAsync(`clear @s ${itemId} 0 1`).catch(() => {});
-      const destDim = ensurePlanetBuilt(dest.id);
       let landing;
       if (dest.id === OVERWORLD_DIM) {
         landing = earthLandingLocation(player);
